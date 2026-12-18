@@ -1,0 +1,25 @@
+{
+  "name": "cf-tofu",
+  "version": "0.1.0",
+  "description": "Expose a local port through a Cloudflare Quick Tunnel with end-to-end encryption from a key in the link.",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "git+https://github.com/cloudflare-one/tofu.git"},
+  "homepage": "https://github.com/cloudflare-one/tofu#readme",
+  "bugs": "https://github.com/cloudflare-one/tofu/issues",
+  "keywords": ["cloudflared", "cloudflare-tunnel", "quick-tunnel", "tunnel", "end-to-end-encryption", "post-quantum", "ml-kem", "tofu"],
+  "publishConfig": {"access": "public"},
+  "type": "module",
+  "bin": {"cf-tofu": "compiled/cli.js"},
+  "engines": {"node": ">=26"},
+  "files": ["compiled/"],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
