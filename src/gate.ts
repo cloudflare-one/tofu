@@ -131,6 +131,9 @@ export async function startGate(port: number, upstream: number) {
       for (let frame = 1; !last; frame++) {
         const next = unseal(await take(read), key, id, frame, requestLabel);
         last = next.last;
+        // An app may answer early and close, for example 413. The next write would then fail
+        // with EPIPE and lose that answer, so let a pending answer be read first.
+        await new Promise(setImmediate);
         if (next.data.length && !forward.write(next.data)) await once(forward, 'drain');
       }
       forward.end();
