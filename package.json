@@ -1,6 +1,6 @@
 {
   "name": "cf-tofu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expose a local port through a Cloudflare Quick Tunnel with end-to-end encryption from a key in the link.",
   "license": "MIT",
   "repository": {"type": "git", "url": "git+https://github.com/cloudflare-one/tofu.git"},
